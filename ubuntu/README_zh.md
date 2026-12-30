@@ -20,6 +20,9 @@
 - **网络连接**  
   开箱即用的网络连接。自动配置 DNS (`resolv.conf`) 和网络接口，确保 `apt`、`pip` 和 `git` 等工具无需手动修补 host 即可直接工作。
 
+- **可选 Systemd 替代方案**  
+  创建时支持通过 `--systemd`（`-s`）参数自动安装 `python3`、`curl` 和 `ca-certificates`，并部署 `systemctl` 替代脚本（`docker-systemctl-replacement`），用于在无 PID 1 的环境下管理服务。
+
 - **宿主资源映射**  
   - **安全模式（默认）**： 无法访问 `/sdcard` 或宿主 Android 系统文件。
   - **无限制模式**： 可通过参数开启 `/sdcard` 和 `/host_root` 的完整映射。
@@ -109,6 +112,8 @@ ubuntu-sandbox --version
 ubuntu-sandbox create
 # 或者指定名称
 ubuntu-sandbox create mydevbox
+# 或者启用 systemctl 替代脚本
+ubuntu-sandbox create mydevbox -s
 ```
 
 #### 2. 使用自定义源
@@ -134,7 +139,7 @@ ubuntu-sandbox create mysandbox --source https://example.com/custom_base.tar.gz
 > 
 > **探索更多发行版**
 > 
-> 虽然本项目名为 `ubuntu-sandbox`，但你也可以尝试通过 `--source` 参数指定其他 Linux 发行版的 Rootfs（如 Debian、Arch Linux ARM 等）。欢迎尝试并在遇到问题或有成功经验时提交 Issues。
+> 虽然本项目名为 `ubuntu-sandbox`，但你也可以尝试通过 `--source` 参数指定其他 Linux 发行版的 Rootfs（如 Debian、Alpine 等）。欢迎尝试并在遇到问题或有成功经验时提交 Issues。
 
 ### 进入沙盒（两种模式）
 
@@ -340,6 +345,7 @@ xfce4-session
 * **共享网络命名空间**允许沙盒直接复用宿主机的网络连接。
 * **自动 DNS 配置**通过自动检测 DNS 连通性生成标准的 Linux `/etc/resolv.conf`，绕过了 Android 特有 DNS 属性在 Chroot 环境中经常失效的问题。
 * 导出和导入时，会自动清理 APT 缓存，以及排除 `busybox`、`entry.sh`、挂载点等环境无关内容，尽量减小导出体积。
+* **可选 Systemctl 替代脚本**：使用 `--systemd`（`-s`）创建时，脚本会执行 `apt-get update` 安装 `python3`、`curl` 和 `ca-certificates`，并将 `/usr/bin/systemctl` 替换为 `docker-systemctl-replacement`。
 
 ---
 

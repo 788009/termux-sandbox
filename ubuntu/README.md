@@ -8,18 +8,27 @@
 
 ## Features
 
-- **Native Execution** Runs directly on the system without emulation or `proot` overhead, ensuring zero performance loss.
+- **Native Execution**  
+  Runs directly on the system without emulation or `proot` overhead, ensuring zero performance loss.
 
-- **Independent Environments** Create multiple sandboxes for different projects or experiments.
+- **Independent Environments**  
+  Create multiple sandboxes for different projects or experiments.
 
-- **Safe Defaults** The sandbox remains minimal and isolated. It does not modify or "pollute" the host Termux environment unless explicitly invoked.
+- **Safe Defaults**  
+  The sandbox remains minimal and isolated. It does not modify or "pollute" the host Termux environment unless explicitly invoked.
 
-- **Seamless Networking** Out-of-the-box internet access. Automatically configures DNS (`resolv.conf`) and network interfaces, so tools like `apt`, `pip`, and `git` work immediately without manual host patching.
+- **Seamless Networking**  
+  Out-of-the-box internet access. Automatically configures DNS (`resolv.conf`) and network interfaces, so tools like `apt`, `pip`, and `git` work immediately without manual host patching.
 
-- **Host Access** - **Safe mode (default)**: No access to `/sdcard` or the host Android system files.
+- **Optional Systemd Replacement**  
+  Provides an optional `--systemd` (`-s`) flag during creation to install `python3`, `curl`, and `ca-certificates`, and configure a `systemctl` replacement script (`docker-systemctl-replacement`) for managing services without PID 1.
+
+- **Host Access**  
+  - **Safe mode (default)**: No access to `/sdcard` or the host Android system files.
   - **Unrestricted mode**: Optional flags to map `/sdcard` and `/host_root` for advanced tasks.
 
-- **Duplicate, Export, and Import** Allows for easy sandbox duplication, backup (exporting), and environment recovery/sharing (importing), significantly streamlining setup and maintenance.
+- **Duplicate, Export, and Import**  
+  Allows for easy sandbox duplication, backup (exporting), and environment recovery/sharing (importing), significantly streamlining setup and maintenance.
 
 ## Requirements
 
@@ -108,6 +117,8 @@ The current default source is [this release](https://cdimage.ubuntu.com/ubuntu-b
 ubuntu-sandbox create
 # or with name
 ubuntu-sandbox create mydevbox
+# or with optional systemctl replacement
+ubuntu-sandbox create mydevbox -s
 ```
 
 #### 2. Using a custom source
@@ -133,7 +144,7 @@ ubuntu-sandbox create mysandbox --source https://example.com/custom_base.tar.gz
 > 
 > **Explore More Distributions**
 > 
-> Although named `ubuntu-sandbox`, **testing with** other Linux rootfs images (such as Debian, Arch Linux ARM, etc.) via the `--source` flag **is encouraged**. Please open an issue if you encounter any problems or have successful experiences to share.
+> Although named `ubuntu-sandbox`, **testing with** other Linux rootfs images (such as Debian, Alpine, etc.) via the `--source` flag **is encouraged**. Please open an issue if you encounter any problems or have successful experiences to share.
 
 ### Enter a sandbox (two modes)
 
@@ -334,6 +345,7 @@ It is recommended to save the above commands as a script, allowing you to start 
 * **Network Namespace Sharing** allows the sandbox to use the host's network connection directly.
 * **Automatic DNS Configuration** generates a standard Linux `/etc/resolv.conf` by auto-detecting DNS connectivity, bypassing Android-specific DNS properties that often fail inside chroots.
 * **Smart Exporting**: When exporting, APT caches and runtime files (busybox, entry scripts, mount points) are automatically excluded to minimize the archive size.
+* **Optional Systemctl Replacement**: When `--systemd` (`-s`) is passed, the script runs `apt-get update` to install `python3`, `curl`, and `ca-certificates`, and replaces `/usr/bin/systemctl` with `docker-systemctl-replacement`.
 
 ---
 
