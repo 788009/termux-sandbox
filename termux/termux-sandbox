@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-VERSION="20261231-0"
+VERSION="20261231-1"
 
 # ======================================================
 # SECURITY & ENVIRONMENT PRE-CHECK (MANDATORY)
@@ -514,7 +514,7 @@ ENTRY
 
 chmod 755 "\$CHROOT_ROOT/entry.sh"
 
-# Enter Chroot
+# Enter chroot
 chroot "\$CHROOT_ROOT" /busybox_static_internal sh /entry.sh
 EOF
 

@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-VERSION="20261231-0"
+VERSION="20261231-1"
 
 # ======================================================
 # SECURITY & ENVIRONMENT PRE-CHECK (MANDATORY)
@@ -337,7 +337,7 @@ cmd_create() {
 
         echo "    - Initializing pacman keyring and installing Python3 (This may take a while)..."
 
-        # 3. Chroot execution
+        # 3. chroot execution
         chroot "$SANDBOX_BASE" /busybox-static sh -c "
             unset LD_PRELOAD
             export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -553,7 +553,7 @@ ENTRY
 
 chmod 755 "\$CHROOT_ROOT/entry.sh"
 
-# Enter Chroot
+# Enter chroot
 chroot "\$CHROOT_ROOT" /busybox_static_internal sh /entry.sh
 EOF
 
