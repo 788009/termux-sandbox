@@ -30,12 +30,14 @@ Termux Sandbox 为 Termux 提供具备**原生性能的 Linux 环境**。它在�
 
 - [**Termux** in Termux](termux/README_zh.md)
 - [**Ubuntu** in Termux](ubuntu/README_zh.md) (亦可能兼容其他发行版)
+- [**Arch Linux ARM** in Termux](arch/README_zh.md) (亦可能兼容其他发行版)
 
 ## 致谢
 
 * 静态 BusyBox 二进制文件由 [EXALAB/BusyBox-static](https://github.com/EXALAB/Busybox-static/blob/main/busybox_arm64) 提供。
 * Termux bootstrap 包来自 [Termux 官方项目](https://github.com/termux/termux-packages)。
 * Ubuntu Base 包来自 [Ubuntu 官方项目](https://cdimage.ubuntu.com/ubuntu-base)。
+* Arch Linux ARM 包来自 [Arch Linux ARM 官方项目](http://os.archlinuxarm.org/os/)。
 
 ## 鼓励与支持
 

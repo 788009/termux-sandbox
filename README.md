@@ -32,12 +32,14 @@ Please choose a sandbox environment based on your needs:
 
 - [**Termux** in Termux](termux/README.md)
 - [**Ubuntu** in Termux](ubuntu/README.md) (potentially compatible with other distributions)
+- [**Arch Linux ARM** in Termux](arch/README.md) (potentially compatible with other distributions)
 
 ## Credits
 
 * Static BusyBox binary provided by [EXALAB/BusyBox-static](https://github.com/EXALAB/Busybox-static/blob/main/busybox_arm64).
 * Termux bootstrap packages from the [official Termux project](https://github.com/termux/termux-packages).
 * Ubuntu Base packages from the [official Ubuntu project](https://cdimage.ubuntu.com/ubuntu-base)
+* Arch Linux ARM rootfs from the [official Arch Linux ARM project](http://os.archlinuxarm.org/os/)
 
 ## Support
 
