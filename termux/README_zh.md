@@ -237,10 +237,10 @@ termux-sandbox uninstall
 ## 实现原理
 
 * **私有挂载命名空间 (`unshare`)** 用于隔离文件系统层级。沙盒内创建的挂载点对宿主不可见，从而防止在清理过程中意外导致宿主数据丢失。
-* 利用 **Chroot** 提供基于 Termux bootstrap 的最小化根文件系统。
+* 利用 **chroot** 提供基于 Termux bootstrap 的最小化根文件系统。
 * 利用 **`LD_PRELOAD` 库**拦截并覆盖少量的系统调用，向应用程序报告非 Root UID，从而使 `apt`、`pkg` 等 Termux 工具能正常运行。
 * **共享网络命名空间**允许沙盒直接复用宿主机的网络连接。
-* **自动 DNS 配置**通过自动检测 DNS 连通性生成标准的 Linux `/etc/resolv.conf`，绕过了 Android 特有 DNS 属性在 Chroot 环境中经常失效的问题。
+* **自动 DNS 配置**通过自动检测 DNS 连通性生成标准的 Linux `/etc/resolv.conf`，绕过了 Android 特有 DNS 属性在 chroot 环境中经常失效的问题。
 * 导出和导入时，会自动清理 APT 缓存，以及排除 `busybox`、`entry.sh`、挂载点等环境无关内容，尽量减小导出体积。
 
 ---

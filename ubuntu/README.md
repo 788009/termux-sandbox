@@ -341,7 +341,7 @@ It is recommended to save the above commands as a script, allowing you to start 
 ## Implementation Overview
 
 * **Private Mount Namespaces (`unshare`)** are used to isolate the file system hierarchy. Mounts created inside the sandbox are invisible to the host, preventing accidental host data loss during cleanup.
-* **Chroot** provides a minimal root filesystem based on the Termux bootstrap.
+* **chroot** provides a minimal root filesystem based on the Termux bootstrap.
 * **Network Namespace Sharing** allows the sandbox to use the host's network connection directly.
 * **Automatic DNS Configuration** generates a standard Linux `/etc/resolv.conf` by auto-detecting DNS connectivity, bypassing Android-specific DNS properties that often fail inside chroots.
 * **Smart Exporting**: When exporting, APT caches and runtime files (busybox, entry scripts, mount points) are automatically excluded to minimize the archive size.

@@ -242,10 +242,10 @@ arch-sandbox uninstall
 ## 实现原理
 
 * **私有挂载命名空间 (`unshare`)** 用于隔离文件系统层级。沙盒内创建的挂载点对宿主不可见，从而防止在清理过程中意外导致宿主数据丢失。
-* 利用 **Chroot** 提供基于 Arch Linux ARM 的最小化根文件系统。
+* 利用 **chroot** 提供基于 Arch Linux ARM 的最小化根文件系统。
 * **Pacman 兼容性调整**：创建时自动在 `/etc/pacman.conf` 中注释 `CheckSpace` 和 `DownloadUser`，并启用 `DisableSandbox`，以适配 Android 内核与 chroot 环境限制。
 * **共享网络命名空间**允许沙盒直接复用宿主机的网络连接。
-* **自动 DNS 配置**在写入前移除可能悬空的 `/etc/resolv.conf` 符号链接，并通过自动检测 DNS 连通性生成标准的 Linux `/etc/resolv.conf`，绕过了 Android 特有 DNS 属性在 Chroot 环境中经常失效的问题。
+* **自动 DNS 配置**在写入前移除可能悬空的 `/etc/resolv.conf` 符号链接，并通过自动检测 DNS 连通性生成标准的 Linux `/etc/resolv.conf`，绕过了 Android 特有 DNS 属性在 chroot 环境中经常失效的问题。
 * **可选 Systemctl 替代脚本**：使用 `--systemd`（`-s`）创建时，自动安装针对 `Type=notify-reload` 修补后的 `docker-systemctl-replacement`，并配置 pacman hook 防止 `systemd` 软件包升级时覆盖该脚本。
 * 导出时自动清理 pacman 缓存（`/var/cache/pacman/pkg/`），以及排除 `busybox_static_internal`、`entry.sh`、锁文件和挂载点等运行时内容，尽量减小导出体积。
 

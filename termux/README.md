@@ -237,7 +237,7 @@ termux-sandbox uninstall
 ## Implementation Overview
 
 * **Private Mount Namespaces (`unshare`)** are used to isolate the file system hierarchy. Mounts created inside the sandbox are invisible to the host, preventing accidental host data loss during cleanup.
-* **Chroot** provides a minimal root filesystem based on the Termux bootstrap.
+* **chroot** provides a minimal root filesystem based on the Termux bootstrap.
 * An **`LD_PRELOAD` library** overrides a small set of system calls to report a non-root UID, allowing `apt`, `pkg`, and other Termux tools to operate normally.
 * **Network Namespace Sharing** allows the sandbox to use the host's network connection directly.
 * **Automatic DNS Configuration** generates a standard Linux `/etc/resolv.conf` by auto-detecting DNS connectivity, bypassing Android-specific DNS properties that often fail inside chroots.

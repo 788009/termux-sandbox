@@ -242,7 +242,7 @@ arch-sandbox uninstall
 ## Implementation Overview
 
 * **Private Mount Namespaces (`unshare`)** are used to isolate the file system hierarchy. Mounts created inside the sandbox are invisible to the host, preventing accidental host data loss during cleanup.
-* **Chroot** provides a minimal root filesystem based on the Arch Linux ARM rootfs.
+* **chroot** provides a minimal root filesystem based on the Arch Linux ARM rootfs.
 * **Pacman Compatibility Adjustments** automatically comment out `CheckSpace` and `DownloadUser` and enable `DisableSandbox` in `/etc/pacman.conf` to work around Android kernel and chroot limitations.
 * **Network Namespace Sharing** allows the sandbox to use the host's network connection directly.
 * **Automatic DNS Configuration** removes any dangling `/etc/resolv.conf` symlink and generates a standard Linux `/etc/resolv.conf` by auto-detecting DNS connectivity, bypassing Android-specific DNS properties that often fail inside chroots.

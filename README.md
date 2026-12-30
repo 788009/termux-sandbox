@@ -2,7 +2,7 @@
 
 [中文](README_zh.md)
 
-Termux Sandbox provides **native-performance Linux environments** within Termux, bypassing the overhead of Proot while automating the tedious setup of traditional Chroot (networking, mounts, and permissions).
+Termux Sandbox provides **native-performance Linux environments** within Termux, bypassing the overhead of Proot while automating the tedious setup of traditional chroot (networking, mounts, and permissions).
 
 It is the ideal **"one-click" solution** for high-performance software building or maintaining clean, isolated sandboxes for Termux and Ubuntu (and more).
 
@@ -22,8 +22,8 @@ It is the ideal **"one-click" solution** for high-performance software building 
 
 ## Core Features
 
-1. **Native Performance via Chroot**: Leveraging Chroot instead of Proot to create isolated environments, achieving operations with native efficiency—though root access is required as a result.
-2. **Automated Environment Management**: Automatically handles the native Chroot environment, network configurations, mount points, and permissions.
+1. **Native Performance via chroot**: Leveraging chroot instead of Proot to create isolated environments, achieving operations with native efficiency—though root access is required as a result.
+2. **Automated Environment Management**: Automatically handles the native chroot environment, network configurations, mount points, and permissions.
 3. **Docker-like Export/Import**: Easily backup, share, or migrate your entire sandbox environment with Docker-like export and import capabilities.
 
 ## Supported Environments
